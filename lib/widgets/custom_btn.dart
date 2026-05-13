@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:somali_electronic/utils/colors.dart';
 
 class CustomButtom extends StatelessWidget {
-  const CustomButtom({super.key, required this.text});
+  const CustomButtom({super.key, required this.text, this.onPressed});
   final String text;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        gradient: LinearGradient(
+        gradient: const LinearGradient(
           colors: [
             ColorPallete.gradient1,
             ColorPallete.gradient2,
@@ -19,13 +20,18 @@ class CustomButtom extends StatelessWidget {
         ),
       ),
       child: ElevatedButton(
-        onPressed: () {},
-        child: Text(text),
-
+        onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          fixedSize: Size(390, 75),
+          fixedSize: const Size(390, 75),
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
+        ),
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );
